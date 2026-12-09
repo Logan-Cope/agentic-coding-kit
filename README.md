@@ -1,6 +1,16 @@
 # The "eyes open" agentic coding kit
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
+  <img src="assets/hero-light.png" alt="The “eyes open” agentic coding kit: Claude Code that plans before it codes and proves its work before it says done. CLAUDE.md routes to five skills: plan-first, test-first and qa-review in order, then root-cause-debug and get-unstuck for when it breaks or stalls.">
+</picture>
+
 Five skills, a `CLAUDE.md` and a one-page ship checklist that make Claude Code plan before it codes, prove its work before it says "done," and tell you what it decided for you. It's the setup I use every day, cleaned up so you can drop it into your own work.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/how-it-works-dark.png">
+  <img src="assets/how-it-works-light.png" alt="How it works. CLAUDE.md points each moment at a skill. The main loop runs plan-first (before any code), then test-first (red, then green), then qa-review (before done), and a review finding sends the work back to test-first. When something breaks: root-cause-debug. When it stalls: get-unstuck.">
+</picture>
 
 ## 60-second quick start
 
@@ -16,6 +26,11 @@ Then open Claude Code in a real project and ask for something non-trivial, like:
 > Add a rate limiter to the login endpoint.
 
 Here's what that exact prompt did on a small Express API, once without the kit and once with it. Same repo, same model (Sonnet), real runs. "Without" means a clean config: no CLAUDE.md, skills or plugins.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/before-after-dark.png">
+  <img src="assets/before-after-light.png" alt="Same prompt, same repo, same model. Without the kit: 0 decisions put to you before code, no plan to review, no review of the diff, 21 s and $0.19 to first answer. With the kit: 4 decisions put to you before code, 7 problems found in its own plan, 1 memory leak that 13 passing tests missed, 86 s and $0.41 to first answer.">
+</picture>
 
 | | Without the kit | With the kit |
 |---|---|---|
@@ -55,8 +70,8 @@ Working software engineers using Claude Code on code that has to keep running af
 | `skills/qa-review` | Before "done": actually run build, tests, types and lint, then review the diff with fresh context against the plan. |
 | `skills/root-cause-debug` | When something breaks: reproduce it, prove the cause, fix the cause plus a guard, verify. No patching before the cause is known. |
 | `skills/get-unstuck` | When the agent is going in circles: switch to a different idea instead of trying the same fix a third time. |
-| `ship-checklist.md` / [`.pdf`](ship-checklist.pdf) | One page: "Before you ship AI-written code." The mistakes agents actually make, each with a command or question to check it. |
-| `repo-map.md` | Twelve tools I use or have tested, and when to reach for each. |
+| `ship-checklist.md` / [`.pdf`](ship-checklist.pdf) / [`.png`](assets/ship-checklist.png) | One page: "Before you ship AI-written code." The mistakes agents actually make, each with a command or question to check it. |
+| `repo-map.md` / [poster](assets/repo-map.pdf) | Twelve tools I use or have tested, and when to reach for each. |
 | `examples/` | One worked example per skill. Four are real recorded runs. |
 | `install.sh` | The installer. |
 

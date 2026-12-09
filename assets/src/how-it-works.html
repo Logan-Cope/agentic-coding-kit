@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900">
+<title>How the kit works: CLAUDE.md, the main loop and the two branches</title>
+<link rel="stylesheet" href="paper.css">
+<style>
+  /* 900 CSS px wide, nothing under 30px, so it still reads at ~358px on a phone */
+  .sheet { width: 900px; height: 590px; }
+  .sheet > * { position: absolute; }
+  .band { left: 56px; right: 56px; top: 36px; display: flex; align-items: baseline; gap: 20px; }
+  .band .file { font: 400 30px/1 "Mono"; color: var(--green); }
+  .band .says { font: 400 30px/1 "Sans"; color: var(--ink2); }
+  .band-rule { left: 26px; right: 56px; top: 84px; }
+  /* nodes are boxes ruled by hand (paper.js .box), not UI chips */
+  .node { height: 68px; padding: 0 20px; display: flex; align-items: center; justify-content: center;
+    font: 400 30px/1 "Mono"; color: var(--ink); white-space: nowrap; }
+  .when { font: 400 30px/1 "Sans"; color: var(--mute); text-align: center; white-space: nowrap; }
+  .back { font: 400 30px/1 "Sans"; color: var(--ink2); white-space: nowrap; }
+  #plan { left: 56px; top: 148px; width: 224px; }
+  #test { left: 338px; top: 148px; width: 224px; }
+  #qa   { left: 620px; top: 148px; width: 224px; }
+  #w-plan { left: 56px;  top: 236px; width: 224px; }
+  #w-test { left: 338px; top: 236px; width: 224px; }
+  #w-qa   { left: 620px; top: 236px; width: 224px; }
+  #back { left: 450px; top: 322px; width: 282px; text-align: center; }
+  .mid-rule { left: 56px; right: 40px; top: 396px; }
+  #rcd { left: 56px; top: 436px; width: 336px; }
+  #gu  { left: 470px; top: 436px; width: 240px; }
+  #w-rcd { left: 56px; top: 524px; width: 336px; }
+  #w-gu  { left: 470px; top: 524px; width: 240px; }
+  svg#wires { left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+</style>
+</head>
+<body>
+<div class="sheet" id="art" role="img" aria-label="CLAUDE.md points each moment at a skill. Main loop: plan-first before any code, then test-first red then green, then qa-review before done. A qa-review finding sends the work back to test-first. When something breaks: root-cause-debug, then get-unstuck after two failed hypotheses.">
+  <div class="band"><span class="file">CLAUDE.md</span><span class="says">points each moment at a skill</span></div>
+  <div class="ruled band-rule" data-color="var(--green2)"></div>
+
+  <div class="node box" data-w="1.6" data-color="var(--ink2)" data-over="0.8" id="plan">plan-first</div>
+  <div class="node box" data-w="1.6" data-color="var(--ink2)" data-over="0.8" id="test">test-first</div>
+  <div class="node box" data-w="1.6" data-color="var(--ink2)" data-over="0.8" id="qa">qa-review</div>
+  <div class="when" id="w-plan">before any code</div>
+  <div class="when" id="w-test">red, then green</div>
+  <div class="when" id="w-qa">before done</div>
+  <div class="back" id="back">a finding sends it back</div>
+
+  <div class="ruled mid-rule"></div>
+  <div class="node box" data-w="1.6" data-color="var(--ink2)" data-over="0.8" id="rcd">root-cause-debug</div>
+  <div class="node box" data-w="1.6" data-color="var(--ink2)" data-over="0.8" id="gu">get-unstuck</div>
+  <div class="when" id="w-rcd">when it breaks</div>
+  <div class="when" id="w-gu">after two strikes</div>
+  <svg id="wires"></svg>
+</div>
+<script>
+  window.afterRules = function () {
+    const svg = document.getElementById("wires"), P = window.paper;
+    const art = document.getElementById("art").getBoundingClientRect();
+    const box = (id) => { const r = document.getElementById(id).getBoundingClientRect();
+      return { l: r.left - art.left, r: r.right - art.left, t: r.top - art.top, b: r.bottom - art.top, cx: (r.left + r.right) / 2 - art.left, cy: (r.top + r.bottom) / 2 - art.top }; };
+    const ink = { color: "var(--ink2)", width: 2 };
+    function arrow(x1, y1, x2, y2, o) { P.stroke(svg, P.ruledPath(x1, y1, x2, y2), o); P.head(svg, x2, y2, Math.atan2(y2 - y1, x2 - x1), o); }
+    const plan = box("plan"), test = box("test"), qa = box("qa");
+    // the main loop, left to right
+    arrow(plan.r + 10, plan.cy, test.l - 10, test.cy, ink);
+    arrow(test.r + 10, test.cy, qa.l - 10, qa.cy, ink);
+    // CLAUDE.md points down at each step
+    const green = { color: "var(--green2)", width: 1.6 };
+    for (const b of [plan, test, qa]) arrow(b.cx, 96, b.cx, b.t - 8, green);
+    // a qa-review finding goes back to test-first: down from qa-review's label, under, and up into test-first's label
+    const wq = box("w-qa"), wt = box("w-test"), y = wq.b + 38;
+    P.stroke(svg, P.ruledPath(qa.cx, wq.b + 14, qa.cx, y), ink);
+    P.stroke(svg, P.ruledPath(qa.cx, y, test.cx, y), ink);
+    arrow(test.cx, y, test.cx, wt.b + 16, ink);
+    // the branch: root-cause-debug hands off to get-unstuck after two strikes
+    const rcd = box("rcd"), gu = box("gu");
+    arrow(rcd.r + 10, rcd.cy, gu.l - 10, gu.cy, ink);
+    // ...and CLAUDE.md points at the branches too, down the margin
+    P.stroke(svg, P.ruledPath(28, 87, 28, rcd.cy), green);
+    arrow(28, rcd.cy, rcd.l - 8, rcd.cy, green);
+  };
+</script>
+<script src="paper.js"></script>
+</body>
+</html>
