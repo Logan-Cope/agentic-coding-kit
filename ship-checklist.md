@@ -60,4 +60,3 @@ The mistakes agents actually make, and a fast way to check each one. Run the com
 - OWASP Top 10:2025: https://top10.owasp.org/2025/
 - OWASP Top 10 for LLM Applications 2025: https://genai.owasp.org/llm-top-10/
 - OWASP Secure Coding with AI Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html
-- Speed at the Cost of Quality (the study from the video): https://arxiv.org/abs/2511.04427

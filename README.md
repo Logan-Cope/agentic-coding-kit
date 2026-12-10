@@ -133,12 +133,6 @@ These are copies of the skills I run every day. To make them shareable I:
 
 The `CLAUDE.md` is based on my real global instructions with the personal parts removed. I added "Safety" (secrets, irreversible actions, new dependencies), one line on what "done" means, and the "This repo" section.
 
-## The study from the video
-
-Researchers at Carnegie Mellon looked at 806 open-source projects that adopted Cursor. Output jumped for a month or two, while static analysis warnings and code complexity kept climbing. [Speed at the Cost of Quality (arXiv)](https://arxiv.org/abs/2511.04427)
-
-That's the whole point of this kit. Keep the speed. Watch the cost.
-
 ## Credits
 
 These skills are my own versions, written for how I work. They build on ideas popularized by Jesse Vincent's [superpowers](https://github.com/obra/superpowers) (MIT): plan before code, the red-green-refactor gate, four-phase root-cause debugging, and fresh-context reviewers. Those in turn rest on long-standing practices like test-driven development.
